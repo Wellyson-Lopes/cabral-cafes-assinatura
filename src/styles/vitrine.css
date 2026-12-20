@@ -118,10 +118,6 @@
 }
 .cena__objeto .asset img {
   filter: drop-shadow(0 40px 50px rgb(29 18 11 / 0.28));
-  /* as imagens do Gemini cortam os grãos rente à borda de cima:
-     os grãos do topo somem aos poucos em vez de terminar numa linha reta */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 7%, #000 24%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 7%, #000 24%);
 }
 .cena__flutuantes {
   position: absolute;
