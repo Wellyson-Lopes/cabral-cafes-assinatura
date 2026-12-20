@@ -1,7 +1,10 @@
 import { Asset } from '../components/Asset'
 import { AmbienteArte } from '../components/Arte'
+import { VideoLoop } from '../components/VideoLoop'
 
-const PASSOS = [
+type Passo = { img: string; titulo: string; texto: string; alt: string; video?: string; rotuloVideo?: string }
+
+const PASSOS: Passo[] = [
   {
     img: 'amb-coado',
     titulo: 'Escolha o seu café',
@@ -13,6 +16,8 @@ const PASSOS = [
     titulo: 'Em grão ou moído, no seu ritmo',
     texto: 'Receba em grão para moer na hora, ou moído do jeito certo para o seu preparo. Mensal ou quinzenal.',
     alt: 'Mãos girando a manivela de um moedor de café manual',
+    video: 'video-moedor',
+    rotuloVideo: 'Grãos de café caindo em câmera lenta dentro de um moedor manual',
   },
   {
     img: 'amb-caixa',
@@ -36,7 +41,10 @@ export function ComoFunciona() {
           {PASSOS.map((p, i) => (
             <li key={p.img} className="passo" data-revelar>
               <div className="passo__imagem moldura">
-                <Asset nome={p.img} alt={p.alt} ajuste="cover" sizes="(max-width: 899px) 92vw, 30vw" fallback={<AmbienteArte nome={p.img} />} />
+                {(() => {
+                  const foto = <Asset nome={p.img} alt={p.alt} ajuste="cover" sizes="(max-width: 899px) 92vw, 30vw" fallback={<AmbienteArte nome={p.img} />} />
+                  return p.video ? <VideoLoop nome={p.video} rotulo={p.rotuloVideo ?? p.alt} reserva={foto} /> : foto
+                })()}
               </div>
               <span className="passo__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="passo__titulo">{p.titulo}</h3>

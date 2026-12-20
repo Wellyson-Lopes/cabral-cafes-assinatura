@@ -43,7 +43,10 @@ Isso não aparece no site publicado.
 | Faixa do rodapé | `amb-graos` |
 | Abertura (vídeo) | `video-abertura-16x9.mp4` (computador), `video-abertura-9x16.mp4` (celular) |
 
-Os vídeos opcionais 8.2 e 8.3 do roteiro ainda não têm lugar no site.
+| Como funciona, passo 2 (vídeo em loop) | `video-moedor.mp4` + `video-moedor-poster.jpg` (sem o vídeo, mostra `amb-moendo`) |
+| Planos, ao lado de "Monte a sua assinatura" | `video-pacote.mp4` + `video-pacote-poster.jpg` (sem o vídeo, o bloco some) |
+
+Os vídeos em loop são preparados à mão com ffmpeg: sem áudio, 24 qps, e o fim se mistura com o começo (1 s) para o loop não dar pulo.
 
 ## Onde editar textos e preços
 

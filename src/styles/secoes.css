@@ -1241,3 +1241,49 @@ body:has(.menu) .cabecalho__cta {
     gap: 0.75rem;
   }
 }
+
+/* ---------- vídeos em loop (moedor e pacote) ---------- */
+.video-loop {
+  position: absolute;
+  inset: 0;
+}
+.video-loop__poster,
+.video-loop__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-loop__video {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.video-loop.is-ok .video-loop__video {
+  opacity: 1;
+}
+
+.planos__monte.tem-video {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.6fr);
+  gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  align-items: stretch;
+}
+.planos__video {
+  position: relative;
+  min-height: 100%;
+  aspect-ratio: 9 / 16;
+  align-self: stretch;
+}
+@media (max-width: 1080px) {
+  .planos__monte.tem-video {
+    grid-template-columns: 1fr;
+  }
+  .planos__video {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    width: min(100%, 26rem);
+    justify-self: center;
+    min-height: 0;
+  }
+}

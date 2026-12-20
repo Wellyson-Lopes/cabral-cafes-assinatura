@@ -5,6 +5,10 @@ import { MOSTRAR_AVISO_EXEMPLO } from '../data/contato'
 import { useApp } from '../lib/contexto'
 import { reais, saudacao } from '../lib/util'
 import { BotaoWhats, IconeWhats } from '../components/BotaoWhats'
+import { VideoLoop } from '../components/VideoLoop'
+import { resolverVideo } from '../data/assets'
+
+const temVideoPacote = resolverVideo('video-pacote') !== null
 
 type Forma = (typeof FORMAS)[number]['id']
 type Moagem = (typeof MOAGENS)[number]['id']
@@ -78,6 +82,12 @@ export function Planos() {
           ))}
         </fieldset>
 
+        <div className={`planos__monte ${temVideoPacote ? 'tem-video' : ''}`}>
+        {temVideoPacote && (
+          <div className="planos__video moldura" data-revelar>
+            <VideoLoop nome="video-pacote" rotulo="Grãos de café, mel, pêssego e flores saltando de um pacote aberto" reserva={null} />
+          </div>
+        )}
         <div className="montar" data-revelar>
           <h3 className="montar__titulo">Monte a sua assinatura</h3>
           <div className="montar__grade">
@@ -153,6 +163,7 @@ export function Planos() {
               <IconeWhats /> Assinar pelo WhatsApp
             </BotaoWhats>
           </div>
+        </div>
         </div>
       </div>
     </section>
